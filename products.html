@@ -7,13 +7,13 @@
 body{margin:0;font-family:"Archivo","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;color:#14243d;background:#f4f6f9;line-height:1.6}
 a{color:#0b4f8a;text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:1200px;margin-inline:auto;padding-inline:20px}
-.topbar{background:#0a1f3c;color:#c9d6ea;font-size:.85rem}
+.topbar{background:#0a1f3c;color:#c9d6ea;font-size:.85rem;position:sticky;top:0;z-index:60;height:46px}
 .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:38px;flex-wrap:wrap;padding-block:4px}
 .topbar .cities{font-weight:600;letter-spacing:.04em}.topbar .cities b{color:#fff}
 .lang-toggle{display:flex;gap:4px;background:rgba(255,255,255,.10);border-radius:999px;padding:3px}
 .lang-toggle a{color:#c9d6ea;font-weight:700;font-size:.85rem;padding:6px 14px;border-radius:999px;min-height:32px;display:inline-flex;align-items:center}
 .lang-toggle a:hover{text-decoration:none}.lang-toggle a.on{background:#f26a1b;color:#fff}
-header.site{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #d8e0ea;box-shadow:0 2px 14px rgba(10,31,60,.06)}
+header.site{position:sticky;top:46px;z-index:50;background:#fff;border-bottom:1px solid #d8e0ea;box-shadow:0 2px 14px rgba(10,31,60,.06)}
 .header-in{display:flex;align-items:center;gap:18px;min-height:68px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-inline-end:auto}
 .brand:hover{text-decoration:none}
