@@ -5,12 +5,12 @@
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#16324f;background:#f4f7fa;line-height:1.65}
 a{color:#0b4f8a;text-decoration:none}a:hover{text-decoration:underline}
-.topbar{background:#081f38;color:#dbe7f3;font-size:13px;padding:7px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.topbar{background:#081f38;color:#dbe7f3;font-size:13px;padding:7px 20px}.topbar-in{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .topbar a{color:#ffb27a;font-weight:600}
-header{background:#fff;border-bottom:1px solid #e2eaf2;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;position:sticky;top:0;z-index:10}
+header{background:#fff;border-bottom:1px solid #e2eaf2;padding:0 20px;position:sticky;top:0;z-index:50;box-shadow:0 2px 14px rgba(11,42,74,.08)}.header-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px 0}
 .brand{display:flex;align-items:center;gap:12px}.mark{background:#0b2a4a;color:#fff;font-weight:800;border-radius:10px;padding:10px 12px;border-bottom:4px solid #f26a1b}
-.brand b{font-size:17px;color:#0b2a4a;display:block;line-height:1.2}.brand span{font-size:11px;letter-spacing:.08em;color:#5b7186;text-transform:uppercase}
-nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}nav a{color:#16324f;font-weight:600;font-size:15px}nav a.active{color:#f26a1b}
+.brand b{font-size:16px;color:#0b2a4a;display:block;line-height:1.2;text-transform:none;letter-spacing:0}.brand span{font-size:11px;letter-spacing:.08em;color:#5b7186;text-transform:uppercase}
+nav{display:flex;gap:22px;flex-wrap:wrap;align-items:center}nav a{color:#16324f;font-weight:600;font-size:15px;padding:6px 2px;border-bottom:3px solid transparent}nav a:hover{text-decoration:none;color:#f26a1b}nav a.active{color:#f26a1b;border-bottom:3px solid #f26a1b;border-radius:2px}
 .cta{background:#f26a1b;color:#fff!important;padding:10px 18px;border-radius:10px}
 .hero{background:linear-gradient(120deg,#081f38,#0b3a63);color:#fff;padding:56px 20px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
@@ -32,9 +32,9 @@ footer b{color:#fff}footer a{color:#dbe7f3;display:block;margin:4px 0}
 .copy{max-width:1120px;margin:22px auto 0;border-top:1px solid #1c3d5f;padding-top:14px}
 @media(max-width:640px){.hero h1{font-size:27px}nav{gap:12px}}
 </style></head><body>
-<div class="topbar"><span>المملكة العربية السعودية · الرياض · جدة · الدمام · القصيم · المدينة المنورة</span><a href="products.html">English</a></div>
-<header><a class="brand" href="index.html"><span class="mark">ESI</span><span><b>شركة الأنظمة المتقنة للصناعة</b><span>جزء من شركة بوابة الشتر للتجارة</span></span></a>
-<nav><a href="index.html">الرئيسية</a><a href="about-ar.html">عن الشركة</a><a href="products-ar.html" class=active>المنتجات والحلول</a><a href="projects-ar.html">المشاريع</a><a href="contact-ar.html">التواصل والفروع</a><a class="cta" href="contact-ar.html">اطلب عرضاً</a></nav></header>
+<div class="topbar"><div class="topbar-in"><span>المملكة العربية السعودية · الرياض · جدة · الدمام · القصيم · المدينة المنورة</span><a href="products.html">English</a></div></div>
+<header><div class="header-in"><a class="brand" href="index.html"><span class="mark">ESI</span><span><b>شركة الأنظمة المتقنة للصناعة</b><span>جزء من شركة بوابة الشتر للتجارة</span></span></a>
+<nav><a href="index.html">الرئيسية</a><a href="about-ar.html">عن الشركة</a><a href="products-ar.html" class=active>المنتجات والحلول</a><a href="projects-ar.html">المشاريع</a><a href="contact-ar.html">التواصل والفروع</a><a class="cta" href="contact-ar.html">اطلب عرضاً</a></nav></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">المنتجات والحلول</div><h1>المنتجات والحلول الفنية</h1><p>أنظمة ألمنيوم وتظليل داخلي وشتر — في حزمة متكاملة أو منفصلة حسب نطاق المشروع وميزانيته.</p></div></section>
 <main><div class="wrap">
 <h2>أربع حزم — منفصلة أو متكاملة بالكامل</h2>
