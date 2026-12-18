@@ -45,19 +45,20 @@
   .wrap{max-width:1200px;margin-inline:auto;padding-inline:20px}
   :focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:4px}
 
-  /* ---------- top bar + header ---------- */
-  .topbar{background:var(--navy);color:#c9d6ea;font-size:.85rem}
-  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:38px;flex-wrap:wrap;padding-block:4px}
-  .topbar .cities{font-weight:600;letter-spacing:.04em}
+  /* ---------- top bar + header (whole ribbon fixed while scrolling) ---------- */
+  html{scroll-padding-top:122px}
+  .topbar{position:sticky;top:0;z-index:60;height:46px;background:var(--navy);color:#c9d6ea;font-size:.85rem}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;height:46px;flex-wrap:nowrap}
+  .topbar .cities{font-weight:600;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
   .topbar .cities b{color:#fff}
-  .lang-toggle{display:flex;gap:4px;background:rgba(255,255,255,.10);border-radius:999px;padding:3px}
+  .lang-toggle{display:flex;flex:none;gap:4px;background:rgba(255,255,255,.10);border-radius:999px;padding:3px}
   .lang-toggle button{
     border:0;background:transparent;color:#c9d6ea;font:inherit;font-weight:700;font-size:.85rem;
     padding:6px 14px;border-radius:999px;cursor:pointer;min-height:32px;
   }
   .lang-toggle button[aria-pressed="true"]{background:var(--orange);color:#fff}
   header.site{
-    position:sticky;top:0;z-index:50;background:var(--surface);
+    position:sticky;top:46px;z-index:50;background:var(--surface);
     border-bottom:1px solid var(--line);box-shadow:0 2px 14px rgba(10,31,60,.06);
   }
   .header-in{display:flex;align-items:center;gap:18px;min-height:68px}
