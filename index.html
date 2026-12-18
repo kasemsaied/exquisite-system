@@ -76,6 +76,8 @@
     display:inline-flex;align-items:center;min-height:40px;
   }
   nav.main a:hover{background:var(--surface-2)}
+  nav.main a[aria-current="page"]{color:var(--orange-dark);box-shadow:inset 0 -3px 0 var(--orange)}
+  @media (prefers-color-scheme: dark){ nav.main a[aria-current="page"]{color:#ffb27d} }
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
     font:inherit;font-weight:700;font-size:.98rem;text-decoration:none;cursor:pointer;
@@ -340,7 +342,7 @@
 
 <header class="site">
   <div class="wrap header-in">
-    <a class="brand" href="#top" aria-label="Exquisite System Industry Co. — home">
+    <a class="brand" href="index.html" aria-label="Exquisite System Industry Co. — home">
       <span class="brand-mark" aria-hidden="true">ESI</span>
       <span class="brand-text">
         <strong data-ar="شركة النظام الراقي للصناعة">Exquisite System Industry Co.</strong>
@@ -348,14 +350,13 @@
       </span>
     </a>
     <nav class="main" id="main-nav" aria-label="Main">
-      <a href="#about" data-ar="الشركة الأم">Mother company</a>
-      <a href="#scope" data-ar="نطاق العمل">Scope</a>
-      <a href="#partners" data-ar="الشركاء الدوليون">Partners</a>
-      <a href="#process" data-ar="آلية التنفيذ">Process</a>
-      <a href="#branches" data-ar="الفروع">Branches</a>
-      <a href="#quote" data-ar="تواصل معنا">Contact</a>
+      <a href="index.html" aria-current="page" data-ar="الرئيسية">Home</a>
+      <a href="about.html" data-href-ar="about-ar.html" data-ar="عن الشركة">About</a>
+      <a href="products.html" data-href-ar="products-ar.html" data-ar="المنتجات والحلول">Products</a>
+      <a href="projects.html" data-href-ar="projects-ar.html" data-ar="المشاريع">Projects</a>
+      <a href="contact.html" data-href-ar="contact-ar.html" data-ar="التواصل والفروع">Contact</a>
     </nav>
-    <a class="btn btn-primary header-cta" href="#quote" data-ar="اطلب عرضاً">Request a proposal</a>
+    <a class="btn btn-primary header-cta" href="contact.html" data-href-ar="contact-ar.html" data-ar="اطلب عرضاً">Request a proposal</a>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menu">☰</button>
   </div>
 </header>
@@ -885,13 +886,12 @@
         <p style="margin-top:8px;max-width:42ch" data-ar="أنظمة الألمنيوم والتظليل والشتر للمشاريع السكنية والتجارية والصناعية في المملكة — بدعم الشركة الأم، شركة شتر غيت للتجارة (تأسست 2012).">Aluminum, shading and shutter systems for residential, commercial and industrial projects in Saudi Arabia — backed by mother company Shutter Gate Trading Company (est. 2012).</p>
       </div>
       <nav aria-label="Footer">
-        <a href="#about" data-ar="الشركة الأم">Mother company</a>
-        <a href="#scope" data-ar="نطاق العمل">Scope</a>
-        <a href="#partners" data-ar="الشركاء الدوليون">Partners</a>
-        <a href="#process" data-ar="آلية التنفيذ">Process</a>
-        <a href="#branches" data-ar="الفروع">Branches</a>
-        <a href="#projects" data-ar="أنواع المشاريع">Projects</a>
-        <a href="#quote" data-ar="اطلب عرضاً">Request a proposal</a>
+        <a href="index.html" data-ar="الرئيسية">Home</a>
+        <a href="about.html" data-href-ar="about-ar.html" data-ar="عن الشركة">About</a>
+        <a href="products.html" data-href-ar="products-ar.html" data-ar="المنتجات والحلول">Products</a>
+        <a href="projects.html" data-href-ar="projects-ar.html" data-ar="المشاريع">Projects</a>
+        <a href="contact.html" data-href-ar="contact-ar.html" data-ar="التواصل والفروع">Contact</a>
+        <a href="contact.html" data-href-ar="contact-ar.html" data-ar="اطلب عرضاً">Request a proposal</a>
       </nav>
     </div>
     <div class="footer-small">
@@ -928,6 +928,9 @@
   translatable.forEach(function(el){ el.dataset.en = el.textContent; });
   var phFields = Array.prototype.slice.call(document.querySelectorAll("[data-ar-ph]"));
   phFields.forEach(function(el){ el.dataset.enPh = el.getAttribute("placeholder") || ""; });
+  /* page links that differ by language (e.g. about.html <-> about-ar.html) */
+  var pageLinks = Array.prototype.slice.call(document.querySelectorAll("[data-href-ar]"));
+  pageLinks.forEach(function(el){ el.dataset.hrefEn = el.getAttribute("href"); });
   var btnEn = document.getElementById("lang-en"), btnAr = document.getElementById("lang-ar");
   function setLang(lang){
     var ar = lang === "ar";
@@ -935,6 +938,7 @@
     document.documentElement.dir = ar ? "rtl" : "ltr";
     translatable.forEach(function(el){ el.textContent = ar ? el.dataset.ar : el.dataset.en; });
     phFields.forEach(function(el){ el.setAttribute("placeholder", ar ? el.dataset.arPh : el.dataset.enPh); });
+    pageLinks.forEach(function(el){ el.setAttribute("href", ar ? el.dataset.hrefAr : el.dataset.hrefEn); });
     btnEn.setAttribute("aria-pressed", ar ? "false" : "true");
     btnAr.setAttribute("aria-pressed", ar ? "true" : "false");
     document.title = ar
