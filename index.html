@@ -240,6 +240,18 @@
   .project-card figure img{width:100%;height:100%;object-fit:cover}
   .project-body{padding:24px 26px 26px}
   .img-note{margin-top:22px;font-size:.9rem;color:var(--muted)}
+  /* selected reference projects (mother company) */
+  .ref-projects{margin-top:56px;padding-top:48px;border-top:1px solid var(--line)}
+  .ref-projects-head{max-width:760px;margin-bottom:32px}
+  .ref-projects-head .eyebrow{color:var(--orange-dark)}
+  @media (prefers-color-scheme: dark){ .ref-projects-head .eyebrow{color:#ffb27d} }
+  .ref-projects-head h3{font-size:clamp(1.45rem,3vw,2rem);font-weight:800}
+  .ref-projects-head p{margin-top:12px;color:var(--muted);font-size:1.02rem}
+  .ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px}
+  .ref-card{padding:24px}
+  .ref-card h4{font-size:1.12rem;font-weight:750;line-height:1.3;margin:0 0 8px}
+  .ref-card p{color:var(--muted);font-size:.96rem}
+  .ref-actions{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
 
   /* quote — sits on the unified page background like the other light sections */
   .quote-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:44px;align-items:start}
@@ -790,6 +802,79 @@
         </article>
       </div>
       <p class="img-note" data-ar="الصور توضيحية لأنواع الأنظمة — تُستبدل بصور مشاريع ESI الفعلية (مع المدينة والنطاق) قبل الإطلاق.">Images are representative of system types — replace with actual ESI project photography (with city and scope) before launch.</p>
+
+      <div class="ref-projects">
+        <div class="ref-projects-head reveal">
+          <p class="eyebrow" data-ar="مشاريع مرجعية">Reference projects</p>
+          <h3 data-ar="مشاريع مختارة — شتر غيت، شركتنا الأم">Selected projects — Shutter Gate, our mother company</h3>
+          <p data-ar="مشاريع مرجعية نفّذتها شركة شتر غيت للتجارة، الشركة الأم لـ ESI، في المطارات والقصور والمستشفيات والفنادق والمشاريع السكنية والتجارية في المملكة والبحرين.">Reference projects delivered by Shutter Gate Trading Company, ESI's mother company, across airports, palaces, hospitals, hotels and residential and commercial developments in Saudi Arabia and Bahrain.</p>
+        </div>
+        <div class="ref-grid">
+          <article class="card ref-card reveal">
+            <span class="tag" data-ar="الرياض · صالة 3">Riyadh · Terminal 3</span>
+            <h4 data-ar="مطار الملك خالد الدولي">King Khalid International Airport</h4>
+            <p data-ar="تصنيع وتركيب شتر النوافذ">Manufacture and installation of window shutters</p>
+          </article>
+          <article class="card ref-card reveal">
+            <span class="tag" data-ar="الرياض · صالة 1">Riyadh · Terminal 1</span>
+            <h4 data-ar="مطار الملك خالد الدولي">King Khalid International Airport</h4>
+            <p data-ar="تصنيع وتركيب شتر النوافذ">Manufacture and installation of window shutters</p>
+          </article>
+          <article class="card ref-card reveal">
+            <span class="tag" data-ar="صالة 1">Terminal 1</span>
+            <h4 data-ar="مطار الأمير محمد بن عبدالعزيز الدولي">Prince Mohammad Bin Abdulaziz Airport</h4>
+            <p data-ar="تصنيع وتركيب شتر النوافذ">Manufacture and installation of window shutters</p>
+          </article>
+          <article class="card ref-card reveal">
+            <span class="tag" data-ar="الرياض">Riyadh</span>
+            <h4 data-ar="قصر الأمير">Prince Palace</h4>
+            <p data-ar="تصنيع وتركيب شتر النوافذ">Manufacture and installation of window shutters</p>
+          </article>
+          <article class="card ref-card reveal">
+            <span class="tag" data-ar="جدة">Jeddah</span>
+            <h4 data-ar="قصر السلام الملكي">Al-Salam Royal Palace</h4>
+            <p data-ar="تركيب وصيانة الشتر الرول">Installation and maintenance of rolling shutters</p>
+          </article>
+          <article class="card ref-card reveal">
+            <span class="tag" data-ar="الرياض">Riyadh</span>
+            <h4 data-ar="مستشفى الشميسي">Alshumaisy Hospital</h4>
+            <p data-ar="تصنيع وتركيب شتر النوافذ">Manufacture and installation of window shutters</p>
+          </article>
+          <article class="card ref-card reveal">
+            <span class="tag" data-ar="الرياض">Riyadh</span>
+            <h4 data-ar="فندق مداريم كراون (5 نجوم)">Madareem Crown Hotel (5 stars)</h4>
+            <p data-ar="تركيب أبواب أوتوماتيكية">Automatic door installation</p>
+          </article>
+          <article class="card ref-card reveal">
+            <span class="tag" data-ar="جدة">Jeddah</span>
+            <h4 data-ar="فيلا الأمير تركي">Prince Turki Villa</h4>
+            <p data-ar="برمجة المنزل الذكي">Smart home programming</p>
+          </article>
+          <article class="card ref-card reveal">
+            <span class="tag" data-ar="جدة">Jeddah</span>
+            <h4 data-ar="شركة أحمد صالح كعكي وأبناؤه المحدودة">Ahmad Saleh Kaki Sons Co. Ltd</h4>
+            <p data-ar="تصنيع وتركيب شتر النوافذ">Manufacture and installation of window shutters</p>
+          </article>
+          <article class="card ref-card reveal">
+            <span class="tag" data-ar="البحرين">Bahrain</span>
+            <h4 data-ar="باراماونت دورز">Paramount Doors</h4>
+            <p data-ar="تركيب شتر النوافذ">Installation of window shutters</p>
+          </article>
+          <article class="card ref-card reveal">
+            <span class="tag" data-ar="البحرين">Bahrain</span>
+            <h4 data-ar="غولدن براون">Golden Brown</h4>
+            <p data-ar="تركيب شتر النوافذ">Installation of window shutters</p>
+          </article>
+          <article class="card ref-card reveal">
+            <span class="tag" data-ar="البحرين">Bahrain</span>
+            <h4 data-ar="ألمنيوم الشرق الأوسط">Aluminum Middle East</h4>
+            <p data-ar="تركيب شتر النوافذ">Installation of window shutters</p>
+          </article>
+        </div>
+        <div class="ref-actions reveal">
+          <a class="btn btn-primary" href="projects.html" data-href-ar="projects-ar.html" data-ar="عرض جميع المشاريع">See all projects</a>
+        </div>
+      </div>
     </div>
   </section>
 
