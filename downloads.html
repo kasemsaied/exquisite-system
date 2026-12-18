@@ -70,6 +70,19 @@ footer b{color:#fff}footer a{color:#dbe7f3;display:block;margin:4px 0}
 .partner-links a{background:rgba(255,255,255,.94);border:1px solid rgba(216,224,234,.9);border-radius:14px;padding:16px 18px;font-weight:700;color:#0b2a4a;box-shadow:0 8px 22px rgba(10,31,60,.07);transition:transform .3s,box-shadow .3s,border-color .3s}
 .partner-links a:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(10,31,60,.15);border-color:rgba(242,106,27,.55);text-decoration:none}
 .partner-links a span{display:block;font-weight:600;color:#4d5d75;font-size:.88rem;margin-top:2px}
+.proj-card{display:flex;flex-direction:column}
+.proj-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.sector-badge{width:46px;height:46px;flex:none;border-radius:12px;background:#0a1f3c;color:#ffb27a;display:grid;place-items:center;text-decoration:none;transition:transform .3s,box-shadow .3s,border-color .3s;border:2px solid transparent}
+.sector-badge:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(10,31,60,.22);border-color:#f26a1b;text-decoration:none}
+.sector-badge svg{width:26px;height:26px}
+.proj-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:auto;padding-top:16px}
+.proj-act{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:9px 8px;border-radius:10px;font-weight:700;font-size:.9rem;text-decoration:none;border:1.5px solid #d8e0ea;background:#fff;color:#0b2a4a;cursor:pointer;font-family:inherit;transition:transform .25s,box-shadow .25s,border-color .25s}
+.proj-act:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(10,31,60,.16);border-color:rgba(242,106,27,.6);text-decoration:none}
+.proj-act svg{width:19px;height:19px;flex:none}
+.proj-act.wa{background:#25d366;border-color:#25d366;color:#fff}
+.proj-act.wa:hover{background:#1eb85a}
+@media(max-width:420px){.proj-actions{grid-template-columns:1fr 1fr}.proj-act{font-size:.85rem;padding:9px 4px}}
+@media (prefers-reduced-motion:reduce){.sector-badge,.proj-act{transition:none}.sector-badge:hover,.proj-act:hover{transform:none}}
 </style></head><body>
 <div class="topbar"><div class="wrap"><span class="cities"><b>Saudi Arabia</b> · Riyadh · Jeddah · Dammam · Qassim · Madinah</span><span class="lang-toggle"><a href="downloads.html" class="on">EN</a><a href="downloads-ar.html">عربي</a></span></div></div>
 <header class="site"><div class="wrap header-in"><a class="brand" href="index.html"><span class="brand-mark">ESI</span><span class="brand-text"><strong>Exquisite System Industry Co.</strong><span>Part of Shutter Gate Trading Co.</span></span></a>
