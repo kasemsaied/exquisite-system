@@ -32,10 +32,33 @@
   html{scroll-behavior:smooth}
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
   body{
-    margin:0; background:var(--bg); color:var(--ink);
+    margin:0; color:var(--ink);
+    /* unified page background — same as the inner pages */
+    background:
+      radial-gradient(900px 480px at 85% -80px, rgba(242,106,27,.14), transparent 60%),
+      radial-gradient(1100px 620px at -10% 240px, rgba(10,31,60,.16), transparent 62%),
+      radial-gradient(800px 520px at 110% 68%, rgba(16,41,78,.12), transparent 60%),
+      linear-gradient(rgba(10,31,60,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(10,31,60,.045) 1px, transparent 1px),
+      linear-gradient(180deg,#e9eff6 0%,#f4f7fb 340px,#edf2f8 100%);
+    background-size:auto,auto,auto,44px 44px,44px 44px,auto;
+    background-attachment:fixed;
     font-family:"Archivo","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
     font-size:17px; line-height:1.6;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  @media (prefers-color-scheme: dark){
+    body{
+      background:
+        radial-gradient(900px 480px at 85% -80px, rgba(242,106,27,.12), transparent 60%),
+        radial-gradient(1100px 620px at -10% 240px, rgba(56,110,190,.20), transparent 62%),
+        radial-gradient(800px 520px at 110% 68%, rgba(56,110,190,.14), transparent 60%),
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(180deg,#0a1c36 0%,#081426 340px,#0a1a33 100%);
+      background-size:auto,auto,auto,44px 44px,44px 44px,auto;
+      background-attachment:fixed;
+    }
   }
   html[dir="rtl"] body{font-family:"IBM Plex Sans Arabic","Archivo",system-ui,sans-serif}
   img{max-width:100%;display:block}
@@ -225,8 +248,7 @@
   .project-body{padding:24px 26px 26px}
   .img-note{margin-top:22px;font-size:.9rem;color:var(--muted)}
 
-  /* quote */
-  .quote{background:var(--surface-2)}
+  /* quote — sits on the unified page background like the other light sections */
   .quote-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:44px;align-items:start}
   @media (max-width:920px){ .quote-grid{grid-template-columns:1fr} }
   .contact-list{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:14px}
@@ -479,7 +501,7 @@
   </section>
 
   <!-- ================= SCOPE ================= -->
-  <section id="scope" style="background:var(--surface-2)">
+  <section id="scope">
     <div class="wrap">
       <div class="section-head reveal">
         <p class="eyebrow" data-ar="نطاق العمل الأساسي">Core scope of work</p>
@@ -729,7 +751,7 @@
 
 
   <!-- ================= WARRANTY & AFTER-SALES ================= -->
-  <section id="support" style="background:var(--surface-2)">
+  <section id="support">
     <div class="wrap">
       <div class="section-head reveal">
         <p class="eyebrow" data-ar="الضمان وخدمة ما بعد البيع">Warranty &amp; after-sales</p>
