@@ -285,6 +285,9 @@
   .contact-list span{color:var(--muted);font-size:.95rem}
   .placeholder{color:var(--orange-dark);font-weight:700}
   @media (prefers-color-scheme: dark){ .placeholder{color:#ffb27d} }
+  .contact-wa{color:#0b6b5e;font-weight:800;text-decoration:none}
+  .contact-wa:hover{text-decoration:underline}
+  @media (prefers-color-scheme: dark){ .contact-wa{color:#5fd3a5} }
   form.quote-form{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
   .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
   @media (max-width:620px){ .form-grid{grid-template-columns:1fr} }
@@ -429,6 +432,31 @@
     .mobile-cta .btn{flex:1}
     body{padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   }
+  /* floating WhatsApp button — bottom corner, above the mobile CTA bar */
+  .wa-float{
+    position:fixed;z-index:70;inset-inline-end:20px;
+    bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:inline-flex;align-items:center;gap:10px;
+    background:#128c7e;color:#fff;text-decoration:none;font-weight:800;font-size:1rem;
+    padding:13px 20px 13px 16px;border-radius:999px;min-height:54px;
+    box-shadow:0 14px 32px rgba(10,31,60,.28),0 6px 16px rgba(18,140,126,.35);
+    transition:background .15s ease,transform .15s ease;
+  }
+  html[dir="rtl"] .wa-float{padding:13px 16px 13px 20px}
+  .wa-float:hover{background:#0b6b5e;transform:translateY(-2px)}
+  .wa-float svg{flex:none}
+  @media (max-width:760px){
+    .wa-float{
+      inset-inline-end:14px;
+      bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      padding:11px 16px 11px 13px;min-height:50px;font-size:.95rem;
+    }
+    html[dir="rtl"] .wa-float{padding:11px 13px 11px 16px}
+  }
+  /* footer WhatsApp link */
+  footer nav a.footer-wa{background:#128c7e;color:#fff;font-weight:800;gap:8px;border-radius:999px;padding-inline:16px}
+  footer nav a.footer-wa:hover{background:#0b6b5e;color:#fff}
+  footer nav a.footer-wa svg{flex:none}
   /* content is visible by default; no scroll-gated hiding */
   .reveal{opacity:1;transform:none}
   @media (max-width:560px){
@@ -1027,7 +1055,7 @@
           <ul class="contact-list">
             <li>
               <span class="contact-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span>
-              <div><strong data-ar="الهاتف / واتساب">Phone / WhatsApp</strong><span class="placeholder" data-ar="[أضف الرقم الرسمي]">[Add official phone]</span></div>
+              <div><strong data-ar="الهاتف / واتساب">Phone / WhatsApp</strong><a class="js-wa contact-wa" href="https://wa.me/966553075340?text=Hello%20Exquisite%20System%2C%20I%20would%20like%20to%20request%20a%20proposal%20for%20my%20project." target="_blank" rel="noopener" dir="ltr">+966 55 307 5340</a></div>
             </li>
             <li>
               <span class="contact-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
@@ -1110,7 +1138,7 @@
           <p data-ar="هذه المعاينة تتجنب اختراع أي بيانات. أضف ما يلي وتصبح الصفحة جاهزة للنشر على نطاق الشركة.">This preview invents no facts. Add the following and the page is ready to publish on the company domain.</p>
         </div>
         <ul class="checklist">
-          <li data-ar="رقم الهاتف / واتساب الرسمي وبريد على نطاق الشركة">Official phone / WhatsApp number and email on the company domain</li>
+          <li data-ar="بريد إلكتروني على نطاق الشركة">Email on the company domain</li>
           <li data-ar="العناوين الدقيقة للفروع السبعة مع روابط خرائط جوجل">Exact addresses for the seven branches, with Google Maps links</li>
           <li data-ar="ملف تعريفي خاص بـ ESI إن وُجد (ملف تأهيل شتر غيت 2026 مرتبط الآن)">ESI's own company profile PDF if separate (Shutter Gate Prequalification 2026 is now linked)</li>
           <li data-ar="صور مشاريع حقيقية (6–10) مع المدينة والنطاق ونوع العميل">Real project photos (6–10) with city, scope and client type</li>
@@ -1137,6 +1165,7 @@
         <a href="contact.html" data-href-ar="contact-ar.html" data-ar="التواصل والفروع">Contact</a>
         <a href="contact.html" data-href-ar="contact-ar.html" data-ar="اطلب عرضاً">Request a proposal</a>
         <a href="https://kasemsaied.github.io/shutter-gate/" target="_blank" rel="noopener" data-ar="زيارة موقع بوابة الشتر">Visit Shutter Gate website</a>
+        <a class="footer-wa js-wa" href="https://wa.me/966553075340?text=Hello%20Exquisite%20System%2C%20I%20would%20like%20to%20request%20a%20proposal%20for%20my%20project." target="_blank" rel="noopener" aria-label="Chat on WhatsApp +966 55 307 5340 / تواصل عبر واتساب"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><g transform="translate(6.4 6.4) scale(.47)"><path fill="#128c7e" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></g></svg><span data-ar="واتساب ‎+966 55 307 5340">WhatsApp +966 55 307 5340</span></a>
       </nav>
     </div>
     <div class="footer-small">
@@ -1150,6 +1179,8 @@
   <a class="btn btn-primary" href="#quote" data-ar="اطلب عرضاً فنياً وتجارياً">Request a proposal</a>
   <a class="btn btn-outline" href="#scope" data-ar="نطاق العمل">Scope</a>
 </div>
+
+<a class="wa-float js-wa" href="https://wa.me/966553075340?text=Hello%20Exquisite%20System%2C%20I%20would%20like%20to%20request%20a%20proposal%20for%20my%20project." target="_blank" rel="noopener" aria-label="Chat on WhatsApp +966 55 307 5340 / تواصل عبر واتساب"><svg width="27" height="27" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><g transform="translate(6.4 6.4) scale(.47)"><path fill="#128c7e" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></g></svg><span data-ar="واتساب">WhatsApp</span></a>
 
 <script>
 (function(){
@@ -1184,6 +1215,13 @@
     translatable.forEach(function(el){ el.textContent = ar ? el.dataset.ar : el.dataset.en; });
     phFields.forEach(function(el){ el.setAttribute("placeholder", ar ? el.dataset.arPh : el.dataset.enPh); });
     pageLinks.forEach(function(el){ el.setAttribute("href", ar ? el.dataset.hrefAr : el.dataset.hrefEn); });
+    /* WhatsApp links: prefilled message follows the page language */
+    var waText = ar
+      ? "مرحباً شركة النظام الراقي، أرغب في طلب عرض لمشروعي."
+      : "Hello Exquisite System, I would like to request a proposal for my project.";
+    document.querySelectorAll(".js-wa").forEach(function(el){
+      el.setAttribute("href", "https://wa.me/966553075340?text=" + encodeURIComponent(waText));
+    });
     btnEn.setAttribute("aria-pressed", ar ? "false" : "true");
     btnAr.setAttribute("aria-pressed", ar ? "true" : "false");
     document.title = ar
